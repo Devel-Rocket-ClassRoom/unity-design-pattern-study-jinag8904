@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace DesignPatterns.StatePattern
@@ -27,9 +25,12 @@ namespace DesignPatterns.StatePattern
         // per-frame logic, include condition to transition to a new state
         public void Execute()
         {
+            if (player.VerticalVelocity < 0)
+            {
+                player.PlayerStateMachine.TransitionTo(player.PlayerStateMachine.fallState);
+            }
 
             //Debug.Log("Updating Jump State");
-
             if (player.IsGrounded)
             {
                 if (Mathf.Abs(player.CharController.velocity.x) > 0.1f || Mathf.Abs(player.CharController.velocity.z) > 0.1f)
@@ -48,6 +49,5 @@ namespace DesignPatterns.StatePattern
             // code that runs when we exit the state
             //Debug.Log("Exiting Jump State");
         }
-
     }
 }

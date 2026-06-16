@@ -22,7 +22,7 @@ namespace DesignPatterns.Observer
             }
         }
 
-        public void OnThingHappened()
+        public void OnThingHappened(ButtonSubject subject)
         {
             StartCoroutine(PlayWithDelay());
         }

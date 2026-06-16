@@ -16,7 +16,7 @@ namespace DesignPatterns.Observer
             }
         }
 
-        private void OnThingHappened()
+        private void OnThingHappened(ButtonSubject subject)
         {
             if (animClip != null)
             {

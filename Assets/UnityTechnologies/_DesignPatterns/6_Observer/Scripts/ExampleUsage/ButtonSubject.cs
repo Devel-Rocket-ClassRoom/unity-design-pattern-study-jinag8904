@@ -8,7 +8,7 @@ namespace DesignPatterns.Observer
     [RequireComponent(typeof(Collider))]
     public class ButtonSubject: MonoBehaviour
     {
-        public event Action Clicked;
+        public event Action<ButtonSubject> Clicked;
 
         private Collider m_Collider;
 
@@ -19,7 +19,7 @@ namespace DesignPatterns.Observer
 
         public void ClickButton()
         {
-            Clicked?.Invoke();
+            Clicked?.Invoke(this);
         }
 
         void Update()

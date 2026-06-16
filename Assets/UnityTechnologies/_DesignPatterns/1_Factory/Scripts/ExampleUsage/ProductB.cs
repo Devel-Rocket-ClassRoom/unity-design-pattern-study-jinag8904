@@ -6,7 +6,7 @@ namespace DesignPatterns.Factory
 {
     public class ProductB : MonoBehaviour, IProduct
     {
-        [SerializeField] 
+        [SerializeField]
         private string m_ProductName = "ProductB";
         public string ProductName { get => m_ProductName; set => m_ProductName = value; }
 
@@ -24,8 +24,6 @@ namespace DesignPatterns.Factory
 
             audioSource.Stop();
             audioSource.Play();
-
         }
     }
 }
-

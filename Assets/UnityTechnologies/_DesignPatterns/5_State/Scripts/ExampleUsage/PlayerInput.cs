@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace DesignPatterns.StatePattern
@@ -16,12 +14,15 @@ namespace DesignPatterns.StatePattern
         [SerializeField] private KeyCode left = KeyCode.A;
         [SerializeField] private KeyCode right = KeyCode.D;
         [SerializeField] private KeyCode jump = KeyCode.Space;
+        [SerializeField] private KeyCode sprint = KeyCode.LeftShift;
 
         public Vector3 InputVector => inputVector;
         public bool IsJumping { get => isJumping; set => isJumping = value; }
+        public bool IsSprinting { get => isSprinting; set => isSprinting = value; }
 
         private Vector3 inputVector;
         private bool isJumping;
+        private bool isSprinting;
         private float xInput;
         private float zInput;
         private float yInput;
@@ -56,6 +57,8 @@ namespace DesignPatterns.StatePattern
             inputVector = new Vector3(xInput, yInput, zInput);
 
             isJumping = Input.GetKeyDown(jump);
+
+            isSprinting = Input.GetKey(sprint);
         }
 
         private void Update()

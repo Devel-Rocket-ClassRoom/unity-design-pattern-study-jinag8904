@@ -32,6 +32,7 @@ namespace DesignPatterns.StatePattern
 
         public CharacterController CharController => charController;
         public bool IsGrounded => isGrounded;
+        public bool IsSprinting => playerInput.IsSprinting;
         public SimplePlayerStateMachine PlayerStateMachine => playerStateMachine;
 
 
@@ -39,6 +40,8 @@ namespace DesignPatterns.StatePattern
         private float targetSpeed;
         private float verticalVelocity;
         private float jumpCooldown;
+
+        public float VerticalVelocity => verticalVelocity;
 
         private void Awake()
         {
@@ -52,7 +55,6 @@ namespace DesignPatterns.StatePattern
         private void Start()
         {
             playerStateMachine.Initialize(playerStateMachine.idleState);
-
         }
 
         private void Update()
@@ -72,9 +74,14 @@ namespace DesignPatterns.StatePattern
             Vector3 inputVector = playerInput.InputVector;
 
             // If we are not providing movement input, set target speed to 0
-            if (inputVector == Vector3.zero)
+            if (inputVector != Vector3.zero)
             {
-                targetSpeed = 0;
+                float baseTargetSpeed = playerInput.IsSprinting ? moveSpeed * 1.5f : moveSpeed;
+                targetSpeed = baseTargetSpeed;
+            }
+            else
+            {
+                targetSpeed = 0f;
             }
 
             // If we are not at target speed (outside of tolerance), lerp to the target speed
@@ -87,13 +94,12 @@ namespace DesignPatterns.StatePattern
                 targetSpeed = Mathf.Lerp(currentHorizontalSpeed, targetSpeed, Time.deltaTime * acceleration);
                 targetSpeed = Mathf.Round(targetSpeed * 1000f) / 1000f;
             }
-            else
-            {
-                targetSpeed = moveSpeed;
-            }
+            //else
+            //{
+            //    targetSpeed = moveSpeed;
+            //}
             // Move the player
             charController.Move((inputVector.normalized * targetSpeed * Time.deltaTime) + new Vector3(0f, verticalVelocity, 0f) * Time.deltaTime);
-
         }
 
         private void CalculateVertical()
@@ -123,9 +129,9 @@ namespace DesignPatterns.StatePattern
 
             verticalVelocity += gravity * Time.deltaTime;
 
-            // check if grounded
-            Vector3 spherePosition = new Vector3(transform.position.x, transform.position.y + groundedOffset, transform.position.z);
-            isGrounded = Physics.CheckSphere(spherePosition, 0.5f, groundLayers, QueryTriggerInteraction.Ignore);
+            // check if grounded — CharacterController 내장 판정을 사용해 레이어와 무관하게 접지 인식
+            // (담/벽 윗면처럼 groundLayers에 없는 표면 위에서도 동작)
+            isGrounded = charController.isGrounded;
         }
 
         private void OnDrawGizmosSelected()

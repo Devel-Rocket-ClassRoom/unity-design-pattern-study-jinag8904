@@ -33,6 +33,11 @@ namespace DesignPatterns.StatePattern
                 player.PlayerStateMachine.TransitionTo(player.PlayerStateMachine.jumpState);
             }
 
+            if (player.IsSprinting)
+            {
+                player.PlayerStateMachine.TransitionTo(player.PlayerStateMachine.sprintState);
+            }
+
             // if we slow to within a minimum velocity, transition to idling/standing
             if (Mathf.Abs(player.CharController.velocity.x) < 0.1f && Mathf.Abs(player.CharController.velocity.z) < 0.1f)
             {

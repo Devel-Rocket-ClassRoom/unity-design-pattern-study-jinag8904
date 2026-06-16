@@ -1,7 +1,4 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 
 namespace DesignPatterns.StatePattern
 {
@@ -15,6 +12,8 @@ namespace DesignPatterns.StatePattern
         public WalkState walkState;
         public JumpState jumpState;
         public IdleState idleState;
+        public SprintState sprintState;
+        public FallState fallState;
 
         // event to notify other objects of the state change
         public event Action<IState> stateChanged;
@@ -26,6 +25,8 @@ namespace DesignPatterns.StatePattern
             this.walkState = new WalkState(player);
             this.jumpState = new JumpState(player);
             this.idleState = new IdleState(player);
+            this.sprintState = new SprintState(player);
+            this.fallState = new FallState(player);
         }
 
         // set the starting state
